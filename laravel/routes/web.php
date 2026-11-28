@@ -3,7 +3,9 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('index');
@@ -62,3 +64,15 @@ Route::get('/dukungan-ahm', function () {
 
 Route::get('/api/categories', [CategoryController::class, 'list']);
 Route::get('/api/products', [ProductController::class, 'list']);
+Route::get('/api/products/detail', [ProductController::class, 'detail']);
+
+// ========================================
+// API KERANJANG BELANJA
+// ========================================
+
+Route::prefix('api/cart')->controller(CartController::class)->group(function () {
+    Route::get('/', 'index')->name('cart.index');
+    Route::post('/add', 'add')->name('cart.add');
+    Route::post('/update', 'update')->name('cart.update');
+    Route::post('/delete', 'delete')->name('cart.delete');
+});

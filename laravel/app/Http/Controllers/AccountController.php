@@ -67,7 +67,7 @@ class AccountController extends Controller
                 ]);
         }
 
-        Auth::login($user, $request->boolean('remember'));
+        Auth::login($user);
         $request->session()->regenerate();
 
         return redirect('/login')

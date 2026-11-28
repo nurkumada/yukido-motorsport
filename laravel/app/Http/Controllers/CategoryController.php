@@ -10,12 +10,13 @@ use Illuminate\View\View;
 class CategoryController extends Controller
 {
     /**
-     * Tampilkan halaman kategori produk (kategori-produk.blade.php).
+     * Halaman kategori produk.
      */
     public function index(): View
     {
         $categories = Category::query()
             ->where('is_active', true)
+            ->withCount('products')
             ->orderBy('name')
             ->get();
 
@@ -25,20 +26,34 @@ class CategoryController extends Controller
     }
 
     /**
-     * Endpoint JSON untuk data kategori (menggantikan backend/categories/index.php).
+     * API daftar kategori.
      */
     public function list(Request $request): JsonResponse
     {
         $query = Category::query();
 
-        if (! $request->boolean('all')) {
+        if (!$request->boolean('all')) {
             $query->where('is_active', true);
         }
 
-        $categories = $query->orderBy('name')->get();
+        $categories = $query
+            ->withCount('products')
+            ->orderBy('name')
+            ->get()
+            ->map(function ($category) {
+                return [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'slug' => $category->slug,
+                    'image_path' => $category->image_path,
+                    'is_active' => (bool) $category->is_active,
+                    'total_products' => (int) $category->products_count,
+                ];
+            });
 
         return response()->json([
-            'status' => 'success',
+            'success' => true,
+            'message' => 'Data kategori berhasil dimuat.',
             'data' => $categories,
         ]);
     }

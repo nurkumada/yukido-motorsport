@@ -190,7 +190,14 @@ const LOGIN_URL = "{{ url('/login') }}";
 const CART_URL = "{{ url('/keranjang') }}";
 
 const params = new URLSearchParams(window.location.search);
-const productId = params.get("id");
+
+const pathParts = window.location.pathname
+    .split("/")
+    .filter(Boolean);
+
+const productId =
+    params.get("id") ||
+    decodeURIComponent(pathParts[pathParts.length - 1] || "");
 
 const detailContent = document.getElementById("detailContent");
 
