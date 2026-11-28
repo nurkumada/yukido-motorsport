@@ -10,6 +10,8 @@ class Product extends Model
 {
     protected $table = 'products';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'category_id',
         'brand_id',

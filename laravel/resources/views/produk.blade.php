@@ -22,7 +22,7 @@
         <div class="nav-center">
             <div class="search-bar">
                 <i class="fas fa-search"></i>
-                <input type="text" placeholder="Pencarian">
+                <input type="text" id="topNavSearch" placeholder="Pencarian">
             </div>
         </div>
         <div class="nav-right">
@@ -136,7 +136,6 @@
     <main class="main-content">
         <!-- Hero Banner Semua Produk -->
         <section class="catalog-hero-banner">
-            <!-- Tekstur Grid, Watermark & Garis Racing Tengah -->
             <div class="catalog-hero-bg-fx" aria-hidden="true">
                 <div class="hero-tech-grid"></div>
                 <span class="hero-watermark">YUKIDO</span>
@@ -164,43 +163,101 @@
                 </div>
             </div>
 
-            <!-- Aksen Garis Mesh Merah Menyudut Kanan -->
             <div class="catalog-hero-right-accent" aria-hidden="true"></div>
         </section>
 
         <!-- Filter & Search Bar -->
-        <div class="filter-container">
+        <form method="GET" action="{{ url('/produk') }}" class="filter-container" id="filterForm">
             <div class="filter-search">
                 <i class="fas fa-search"></i>
-                <input type="text" id="searchProduct" placeholder="Cari Produk">
+                <input
+                    type="text"
+                    name="search"
+                    id="searchProduct"
+                    value="{{ request('search') }}"
+                    placeholder="Cari Produk"
+                >
             </div>
             <div class="filter-actions">
-                <select class="filter-select" id="sortProducts">
-                    <option value="newest">Terbaru</option>
-                    <option value="price_low">Harga Terendah</option>
-                    <option value="price_high">Harga Tertinggi</option>
-                    <option value="name">Nama Produk</option>
+                <select class="filter-select" name="sort" id="sortProducts">
+                    <option value="newest" {{ request('sort', 'newest') === 'newest' ? 'selected' : '' }}>Terbaru</option>
+                    <option value="price_low" {{ request('sort') === 'price_low' ? 'selected' : '' }}>Harga Terendah</option>
+                    <option value="price_high" {{ request('sort') === 'price_high' ? 'selected' : '' }}>Harga Tertinggi</option>
+                    <option value="name" {{ request('sort') === 'name' ? 'selected' : '' }}>Nama Produk</option>
                 </select>
-                <button class="btn-filter-action"><i class="fas fa-sliders-h"></i> FILTER TEKNIS</button>
-                <button class="btn-reset">RESET</button>
+                <button type="submit" class="btn-filter-action"><i class="fas fa-sliders-h"></i> FILTER TEKNIS</button>
+                <a href="{{ url('/produk') }}" class="btn-reset" style="text-decoration: none; display: inline-flex; align-items: center;">RESET</a>
             </div>
-        </div>
+        </form>
 
-        <!-- Category Tabs -->
+        <!-- Category Tabs dari Model Category -->
         <div class="category-tabs" id="categoryTabs">
-            <button class="cat-tab active" data-category-id="">
+            <a
+                href="{{ url('/produk') }}"
+                class="cat-tab {{ request('category') ? '' : 'active' }}"
+                data-category-id=""
+                style="text-decoration: none;"
+            >
                 Semua Kategori
-            </button>
+            </a>
+            @foreach (($categories ?? collect()) as $category)
+                <a
+                    href="{{ url('/produk') }}?category={{ $category->slug }}"
+                    class="cat-tab {{ request('category') === $category->slug || (string) request('category') === (string) $category->id ? 'active' : '' }}"
+                    data-category-id="{{ $category->id }}"
+                    style="text-decoration: none;"
+                >
+                    {{ $category->name }}
+                </a>
+            @endforeach
         </div>
 
+        <!-- Product Grid dari Model Product -->
         <div class="produk-grid" id="productGrid">
-            <p>Memuat produk Yukido...</p>
+            @forelse (($products ?? collect()) as $product)
+                @php
+                    $primaryImage = $product->images->sortByDesc('is_primary')->sortBy('sort_order')->first();
+                    $rawImagePath = $primaryImage?->image_path;
+                    $imageUrl = $rawImagePath
+                        ? (\Illuminate\Support\Str::startsWith($rawImagePath, ['http://', 'https://'])
+                            ? $rawImagePath
+                            : asset(ltrim($rawImagePath, '/')))
+                        : asset('images/logo-yukido.png');
+                @endphp
+                <article class="produk-card" data-product-id="{{ $product->id }}">
+                    <a href="{{ url('/detail-produk/' . $product->slug) }}" class="produk-img-link" style="text-decoration: none; color: inherit;">
+                        <div class="produk-img-wrap">
+                            <img
+                                src="{{ $imageUrl }}"
+                                alt="{{ $primaryImage?->alt_text ?: $product->name }}"
+                                onerror="this.onerror=null;this.src='{{ asset('images/logo-yukido.png') }}';"
+                            >
+                        </div>
+                        <div class="produk-info">
+                            <span class="produk-sku">{{ $product->sku }}</span>
+                            <h3 class="produk-nama">{{ $product->name }}</h3>
+                            @if ($product->category)
+                                <p class="produk-kategori">{{ $product->category->name }}</p>
+                            @endif
+                            <p class="produk-harga">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</p>
+                            <small class="produk-stok">Stok: {{ $product->stock }}</small>
+                        </div>
+                    </a>
+                </article>
+            @empty
+                <p>Belum ada produk yang tersedia untuk filter ini.</p>
+            @endforelse
         </div>
+
+        @if (method_exists($products ?? null, 'links') && $products->hasPages())
+            <div class="pagination-wrapper" style="margin: 24px 0; display: flex; justify-content: center;">
+                {{ $products->links() }}
+            </div>
+        @endif
 
         <!-- Footer YUKIDO dengan Layout Tekiro-Style -->
         <footer class="footer-yukido">
             <div class="footer-container">
-                <!-- KOLOM 1: BRAND & COPYRIGHT -->
                 <div class="footer-col footer-brand">
                     <div class="brand-logo">
                         <span class="logo-text"><span class="red-text">YUKIDO</span>®</span>
@@ -214,7 +271,6 @@
                     </div>
                 </div>
 
-                <!-- KOLOM 2: SITEMAP & SUPPORT -->
                 <div class="footer-col footer-sitemap">
                     <h3>SITEMAP &amp; SUPPORT</h3>
                     <ul>
@@ -225,9 +281,7 @@
                     </ul>
                 </div>
 
-                <!-- KOLOM 3: OFFICIAL STORE & FOLLOW US -->
                 <div class="footer-col footer-social-store">
-                    <!-- Official Store -->
                     <div class="store-section">
                         <h3>OFFICIAL STORE</h3>
                         <div class="store-badges">
@@ -246,7 +300,6 @@
                         </div>
                     </div>
 
-                    <!-- Follow Us -->
                     <div class="follow-section">
                         <h3>FOLLOW US</h3>
                         <div class="social-circles">
@@ -294,6 +347,29 @@
 
     <script src="{{ asset('js/layout.js') }}"></script>
     <script src="{{ asset('js/script.js') }}"></script>
-    <script src="{{ asset('js/products-api.js') }}?v=2"></script>
+    <script>
+        (function () {
+            const sortSelect = document.getElementById('sortProducts');
+            const filterForm = document.getElementById('filterForm');
+            const topNavSearch = document.getElementById('topNavSearch');
+            const searchInput = document.getElementById('searchProduct');
+
+            if (sortSelect && filterForm) {
+                sortSelect.addEventListener('change', function () {
+                    filterForm.submit();
+                });
+            }
+
+            if (topNavSearch && searchInput && filterForm) {
+                topNavSearch.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        searchInput.value = topNavSearch.value;
+                        filterForm.submit();
+                    }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

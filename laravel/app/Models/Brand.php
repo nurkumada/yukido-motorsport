@@ -14,6 +14,8 @@ class Brand extends Model
     protected $fillable = [
         'name',
         'slug',
+        'description',
+        'logo_path',
         'is_active',
     ];
 

@@ -1,405 +1,333 @@
-const API_AUTH = "../backend/auth/";
-let allOrders = [];
-let currentUserId = null;
+(function () {
+    const authModal = document.getElementById("authModalOverlay");
+    const authWrapper = document.getElementById("authWrapper");
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
 
-const authModal = document.getElementById("authModalOverlay");
-const authWrapper = document.getElementById("authWrapper");
+    const activeUserIdEl = document.getElementById("activeUserId");
+    let currentUserId = activeUserIdEl && activeUserIdEl.value ? activeUserIdEl.value : null;
 
-/* HELPER KEY WISHLIST PER AKUN */
-function getWishlistStorageKey() {
-    return currentUserId ? `yukido_wishlist_${currentUserId}` : null;
-}
-
-/* BUKA & TUTUP MODAL LOGIN / DAFTAR */
-function openAuthModal(mode = "login") {
-    hideMsgs();
-    if (mode === "register") {
-        authWrapper.classList.add("active");
+    if (currentUserId) {
+        localStorage.setItem("yukido_active_user_id", String(currentUserId));
     } else {
-        authWrapper.classList.remove("active");
+        localStorage.removeItem("yukido_active_user_id");
+        localStorage.removeItem("yukido_wishlist");
     }
-    authModal.classList.add("show");
-}
 
-function closeAuthModal() {
-    authModal.classList.remove("show");
-}
-
-if (authModal) {
-    authModal.addEventListener("click", (e) => {
-        if (e.target === authModal) closeAuthModal();
-    });
-}
-
-const signUpLink = document.querySelector(".SignUpLink");
-if (signUpLink) {
-    signUpLink.addEventListener("click", () => {
-        authWrapper.classList.add("active");
-        hideMsgs();
-    });
-}
-
-const signInLink = document.querySelector(".SignInLink");
-if (signInLink) {
-    signInLink.addEventListener("click", () => {
-        authWrapper.classList.remove("active");
-        hideMsgs();
-    });
-}
-
-/* TOGGLE PASSWORD & NOTIFIKASI */
-function togglePassword(inputId, btn) {
-    const input = document.getElementById(inputId);
-    const icon = btn.querySelector("i");
-    if (input.type === "password") {
-        input.type = "text";
-        icon.classList.replace("fa-eye", "fa-eye-slash");
-    } else {
-        input.type = "password";
-        icon.classList.replace("fa-eye-slash", "fa-eye");
+    function getWishlistStorageKey() {
+        return currentUserId ? `yukido_wishlist_${currentUserId}` : null;
     }
-}
 
-function showMsg(boxId, text, type = "success") {
-    const box = document.getElementById(boxId);
-    box.style.display = "block";
-    box.className = "auth-msg-box " + (type === "success" ? "msg-ok" : "msg-err");
-    box.textContent = text;
-}
-
-function hideMsgs() {
-    ["loginMessage", "registerMessage"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.style.display = "none";
-            el.textContent = "";
-        }
-    });
-}
-
-/* PROSES LOGIN */
-const loginForm = document.getElementById("loginForm");
-if (loginForm) {
-    loginForm.addEventListener("submit", async function(e) {
-        e.preventDefault();
-        hideMsgs();
-
-        const btn = document.getElementById("loginButton");
-        const identifier = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
-
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MEMPROSES...';
-
-        try {
-            const res = await fetch(API_AUTH + "login.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({ email: identifier, password: password })
-            });
-
-            const result = await res.json();
-            if (!res.ok || !result.success) throw new Error(result.message || "Login gagal.");
-
-            if (result.user && result.user.role === "admin") {
-                window.location.href = "../backend/admin/dashboard.php";
-                return;
+    function hideMsgs() {
+        ["loginMessage", "registerMessage"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.style.display = "none";
+                el.textContent = "";
+                el.classList.remove("msg-ok", "msg-err", "is-success", "is-error");
             }
-
-            showMsg("loginMessage", "Login berhasil!", "success");
-            setTimeout(() => {
-                closeAuthModal();
-                loadUserSession();
-            }, 500);
-
-        } catch (err) {
-            showMsg("loginMessage", err.message || "Gagal terhubung ke server.", "error");
-        } finally {
-            btn.disabled = false;
-            btn.textContent = "MASUK SEKARANG";
-        }
-    });
-}
-
-/* PROSES REGISTER */
-const registerForm = document.getElementById("registerForm");
-if (registerForm) {
-    registerForm.addEventListener("submit", async function(e) {
-        e.preventDefault();
-        hideMsgs();
-
-        const btn = document.getElementById("registerButton");
-        const fullName = document.getElementById("regName").value.trim();
-        const email = document.getElementById("regEmail").value.trim();
-        const phone = document.getElementById("regPhone").value.trim();
-        const password = document.getElementById("regPassword").value;
-
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENDAFTARKAN...';
-
-        try {
-            const res = await fetch(API_AUTH + "register.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({
-                    full_name: fullName,
-                    email: email,
-                    phone: phone,
-                    password: password
-                })
-            });
-
-            const result = await res.json();
-            if (!res.ok || !result.success) throw new Error(result.message || "Registrasi gagal.");
-
-            this.reset();
-            authWrapper.classList.remove("active");
-            document.getElementById("loginEmail").value = email;
-            showMsg("loginMessage", "Registrasi berhasil! Silakan masuk dengan akun baru Anda.", "success");
-
-        } catch (err) {
-            showMsg("registerMessage", err.message || "Gagal terhubung ke server.", "error");
-        } finally {
-            btn.disabled = false;
-            btn.textContent = "DAFTAR SEKARANG";
-        }
-    });
-}
-
-/* TAB PESANAN & WISHLIST */
-document.querySelectorAll(".akun-tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".akun-tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".akun-tab-body").forEach(body => body.classList.remove("active"));
-
-        btn.classList.add("active");
-        document.getElementById(btn.getAttribute("data-target")).classList.add("active");
-    });
-});
-
-/* CEK SESI LOGIN USER */
-async function loadUserSession() {
-    try {
-        const res = await fetch(API_AUTH + "me.php", { credentials: "same-origin" });
-        const data = await res.json();
-
-        if (data.logged_in && data.user) {
-            currentUserId = data.user.id;
-            localStorage.setItem("yukido_active_user_id", String(currentUserId));
-
-            // Bersihkan key lama yang tidak terikat akun
-            localStorage.removeItem("yukido_wishlist");
-
-            document.getElementById("bannerTitle").innerHTML =
-                `Halo, ${data.user.full_name} <span style="color:#e50914; font-size:13px;">(Member Resmi YUKIDO)</span>`;
-            document.getElementById("bannerDesc").textContent =
-                `Email terdaftar: ${data.user.email} • Pantau status pengiriman pesanan dan klaim garansi resmi Anda di bawah ini.`;
-            document.getElementById("bannerActions").innerHTML = `
-                <button type="button" class="btn-akun-outline" onclick="logoutAkun()">
-                    <i class="fas fa-sign-out-alt"></i> Keluar
-                </button>
-            `;
-            loadUserOrders();
-            loadWishlist();
-        } else {
-            currentUserId = null;
-            localStorage.removeItem("yukido_active_user_id");
-            localStorage.removeItem("yukido_wishlist");
-            loadWishlist();
-        }
-    } catch (e) {
-        console.warn("Gagal memeriksa sesi user:", e);
-        currentUserId = null;
-        loadWishlist();
-    }
-}
-
-/* AMBIL PESANAN DARI DATABASE */
-async function loadUserOrders() {
-    try {
-        const res = await fetch("../backend/orders/index.php", { credentials: "same-origin" });
-        const result = await res.json();
-
-        const list = Array.isArray(result)
-            ? result
-            : (result.orders || result.data || []);
-
-        if (Array.isArray(list)) {
-            allOrders = list;
-            renderOrders(allOrders);
-        }
-    } catch (e) {
-        console.warn("Gagal memuat pesanan:", e);
-    }
-}
-
-function renderOrders(orders) {
-    const container = document.getElementById("ordersContainer");
-    document.getElementById("orderTotalCount").textContent = orders.length;
-
-    if (!orders.length) {
-        container.innerHTML = `
-            <div class="akun-empty-state">
-                <i class="fas fa-box-open"></i>
-                <h5>Tidak ada pesanan</h5>
-                <p>Silakan buat pesanan untuk melihat riwayat transaksi Anda di sini.</p>
-                <a href="produk.html" class="btn-akun-solid" style="display:inline-block;">Jelajahi Katalog Produk</a>
-            </div>
-        `;
-        return;
+        });
     }
 
-    const statusLabels = {
-        pending_payment: "Menunggu Pembayaran",
-        pending: "Menunggu Pembayaran",
-        paid: "Sudah Dibayar",
-        processing: "Sedang Diproses",
-        shipped: "Dikirim",
-        completed: "Selesai",
-        cancelled: "Dibatalkan"
+    window.showMsg = function (boxId, text, type = "success") {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const isSuccess = type === "success";
+        box.style.display = "block";
+        box.className = "auth-msg-box animation " + (isSuccess ? "msg-ok is-success" : "msg-err is-error");
+        box.textContent = text;
     };
 
-    container.innerHTML = `<div class="order-list-grid">` + orders.map(order => {
-        const rawStatus = (order.order_status || order.status || "pending_payment").toLowerCase();
-        let badgeClass = "badge-pending";
-        if (["paid", "completed", "selesai", "shipped", "processing", "dikirim", "diproses"].includes(rawStatus)) {
-            badgeClass = "badge-paid";
-        }
-        if (["cancelled", "batal", "dibatalkan"].includes(rawStatus)) {
-            badgeClass = "badge-cancelled";
-        }
-
-        const statusText = statusLabels[rawStatus] || rawStatus;
-        const total = Number(
-            order.grand_total || order.total_amount || order.total_price || order.total || 0
-        ).toLocaleString("id-ID");
-        const code = order.order_number || order.order_code || ("#YKD-" + order.id);
-
-        return `
-            <div class="order-item-card">
-                <div class="order-item-meta">
-                    <span class="order-code">${code}</span>
-                    <span class="order-date">${order.created_at || order.order_date || ""}</span>
-                    <span class="order-badge ${badgeClass}">${statusText}</span>
-                </div>
-                <div class="order-item-right">
-                    <span class="order-total-price">Rp ${total}</span>
-                    <a href="detail-pesanan.html?id=${order.id}" class="btn-akun-outline" style="padding:8px 16px; font-size:12.5px;">
-                        Detail
-                    </a>
-                </div>
-            </div>
-        `;
-    }).join("") + `</div>`;
-}
-
-const filterOrderStatus = document.getElementById("filterOrderStatus");
-if (filterOrderStatus) {
-    filterOrderStatus.addEventListener("change", (e) => {
-        const val = e.target.value;
-        if (val === "all") {
-            renderOrders(allOrders);
+    window.openAuthModal = function (mode = "login") {
+        if (!authModal || !authWrapper) return;
+        hideMsgs();
+        if (mode === "register") {
+            authWrapper.classList.add("active");
         } else {
-            const filtered = allOrders.filter(o => (o.order_status || o.status || "").toLowerCase() === val);
-            renderOrders(filtered);
+            authWrapper.classList.remove("active");
+        }
+        authModal.classList.add("show");
+        document.body.style.overflow = "hidden";
+    };
+
+    window.closeAuthModal = function () {
+        if (!authModal) return;
+        authModal.classList.remove("show");
+        document.body.style.overflow = "";
+    };
+
+    window.togglePassword = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const icon = btn ? btn.querySelector("i") : null;
+        if (input.type === "password") {
+            input.type = "text";
+            if (icon) {
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            }
+        } else {
+            input.type = "password";
+            if (icon) {
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    };
+
+    async function parseJsonResponse(res, fallbackMsg) {
+        const rawText = await res.text();
+        try {
+            return JSON.parse(rawText);
+        } catch {
+            throw new Error(`${fallbackMsg} (HTTP ${res.status} — respons bukan JSON, cek rute di routes/web.php atau storage/logs/laravel.log).`);
+        }
+    }
+
+    if (authModal) {
+        authModal.addEventListener("click", (e) => {
+            if (e.target === authModal) {
+                window.closeAuthModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && authModal && authModal.classList.contains("show")) {
+            window.closeAuthModal();
         }
     });
-}
 
-/* WISHLIST PER AKUN */
-function loadWishlist() {
-    const key = getWishlistStorageKey();
-    let wishlist = [];
-
-    if (key) {
-        try {
-            wishlist = JSON.parse(localStorage.getItem(key) || "[]");
-        } catch {
-            wishlist = [];
-        }
+    const signUpLink = document.querySelector(".SignUpLink");
+    if (signUpLink && authWrapper) {
+        signUpLink.addEventListener("click", () => {
+            authWrapper.classList.add("active");
+            hideMsgs();
+        });
     }
 
-    const tabCount = document.getElementById("wishlistCountTab");
-    const headerCount = document.getElementById("wishlistCountHeader");
-    if (tabCount) tabCount.textContent = wishlist.length;
-    if (headerCount) headerCount.textContent = wishlist.length;
-
-    const container = document.getElementById("wishlistContainer");
-    if (!container) return;
-
-    if (!key) {
-        container.innerHTML = `
-            <div class="akun-empty-state">
-                <i class="far fa-heart"></i>
-                <h5>Silakan login untuk melihat Wishlist</h5>
-                <p>Masuk ke akun YUKIDO Anda untuk menyimpan dan melihat perkakas favorit.</p>
-                <button type="button" class="btn-akun-solid" onclick="openAuthModal('login')">Login Sekarang</button>
-            </div>
-        `;
-        return;
+    const signInLink = document.querySelector(".SignInLink");
+    if (signInLink && authWrapper) {
+        signInLink.addEventListener("click", () => {
+            authWrapper.classList.remove("active");
+            hideMsgs();
+        });
     }
 
-    if (!wishlist.length) {
-        container.innerHTML = `
-            <div class="akun-empty-state">
-                <i class="far fa-heart"></i>
-                <h5>Wishlist masih kosong</h5>
-                <p>Simpan perkakas favorit Anda dari katalog untuk dibeli nanti.</p>
-                <a href="produk.html" class="btn-akun-solid" style="display:inline-block;">Lihat Semua Produk</a>
-            </div>
-        `;
-        return;
+    /* PROSES LOGIN KE LARAVEL */
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+        loginForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            hideMsgs();
+
+            const btn = document.getElementById("loginButton");
+            const identifier = document.getElementById("loginEmail")?.value.trim() || "";
+            const password = document.getElementById("loginPassword")?.value || "";
+            const remember = Boolean(document.getElementById("rememberMe")?.checked);
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MEMPROSES...';
+            }
+
+            try {
+                const res = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        login: identifier,
+                        email: identifier,
+                        password: password,
+                        remember: remember,
+                    }),
+                });
+
+                const result = await parseJsonResponse(res, "Login gagal");
+                if (!res.ok || result.status !== "success") {
+                    const msg = result.message || (result.errors ? Object.values(result.errors).flat()[0] : "Login gagal.");
+                    throw new Error(msg);
+                }
+
+                window.showMsg("loginMessage", result.message || "Login berhasil!", "success");
+                setTimeout(() => {
+                    window.closeAuthModal();
+                    window.location.reload();
+                }, 400);
+            } catch (err) {
+                window.showMsg("loginMessage", err.message || "Gagal terhubung ke server.", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "MASUK SEKARANG";
+                }
+            }
+        });
     }
 
-    container.innerHTML = `<div class="wishlist-grid">` + wishlist.map((item, idx) => `
-        <div class="wish-card">
-            <img src="${item.image || "images/yukido.png"}" alt="${item.name}">
-            <div>
-                <h6>${item.name}</h6>
-                <div class="wish-price">Rp ${Number(item.price || 0).toLocaleString("id-ID")}</div>
-            </div>
-            <div class="wish-actions">
-                <a href="produk.html" class="btn-akun-solid">Lihat</a>
-                <button type="button" class="btn-akun-outline btn-remove-wish" data-index="${idx}">Hapus</button>
-            </div>
-        </div>
-    `).join("") + `</div>`;
+    /* PROSES REGISTER KE LARAVEL */
+    const registerForm = document.getElementById("registerForm");
+    if (registerForm) {
+        registerForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            hideMsgs();
 
-    container.querySelectorAll(".btn-remove-wish").forEach(btn => {
-        btn.addEventListener("click", function () {
-            const idx = parseInt(this.getAttribute("data-index"), 10);
-            window.removeWishlist(idx);
+            const btn = document.getElementById("registerButton");
+            const fullName = document.getElementById("regName")?.value.trim() || "";
+            const email = document.getElementById("regEmail")?.value.trim() || "";
+            const phone = document.getElementById("regPhone")?.value.trim() || "";
+            const password = document.getElementById("regPassword")?.value || "";
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENDAFTARKAN...';
+            }
+
+            try {
+                const res = await fetch("/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        email: email,
+                        phone: phone,
+                        password: password,
+                    }),
+                });
+
+                const result = await parseJsonResponse(res, "Registrasi gagal");
+                if (!res.ok || result.status !== "success") {
+                    const msg = result.message || (result.errors ? Object.values(result.errors).flat()[0] : "Registrasi gagal.");
+                    throw new Error(msg);
+                }
+
+                this.reset();
+                window.showMsg("registerMessage", result.message || "Registrasi berhasil!", "success");
+                setTimeout(() => {
+                    window.closeAuthModal();
+                    window.location.reload();
+                }, 500);
+            } catch (err) {
+                window.showMsg("registerMessage", err.message || "Gagal terhubung ke server.", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "DAFTAR SEKARANG";
+                }
+            }
+        });
+    }
+
+    /* TAB PESANAN & WISHLIST */
+    document.querySelectorAll(".akun-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".akun-tab-btn").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll(".akun-tab-body").forEach((body) => body.classList.remove("active"));
+
+            btn.classList.add("active");
+            const targetId = btn.getAttribute("data-target");
+            const targetBody = targetId ? document.getElementById(targetId) : null;
+            if (targetBody) {
+                targetBody.classList.add("active");
+            }
         });
     });
-}
 
-window.removeWishlist = function (index) {
-    const key = getWishlistStorageKey();
-    if (!key) return;
+    /* WISHLIST PER AKUN */
+    function loadWishlist() {
+        const key = getWishlistStorageKey();
+        let wishlist = [];
 
-    let wishlist = [];
-    try {
-        wishlist = JSON.parse(localStorage.getItem(key) || "[]");
-    } catch {
-        wishlist = [];
+        if (key) {
+            try {
+                wishlist = JSON.parse(localStorage.getItem(key) || "[]");
+            } catch {
+                wishlist = [];
+            }
+        }
+
+        const tabCount = document.getElementById("wishlistCountTab");
+        const headerCount = document.getElementById("wishlistCountHeader");
+        if (tabCount) tabCount.textContent = wishlist.length;
+        if (headerCount) headerCount.textContent = wishlist.length;
+
+        const container = document.getElementById("wishlistContainer");
+        if (!container) return;
+
+        if (!key) {
+            container.innerHTML = `
+                <div class="akun-empty-state">
+                    <i class="far fa-heart"></i>
+                    <h5>Silakan login untuk melihat Wishlist</h5>
+                    <p>Masuk ke akun YUKIDO Anda untuk menyimpan dan melihat perkakas favorit.</p>
+                    <button type="button" class="btn-akun-solid" onclick="openAuthModal('login')">Login Sekarang</button>
+                </div>
+            `;
+            return;
+        }
+
+        if (!wishlist.length) {
+            container.innerHTML = `
+                <div class="akun-empty-state">
+                    <i class="far fa-heart"></i>
+                    <h5>Wishlist masih kosong</h5>
+                    <p>Simpan perkakas favorit Anda dari katalog untuk dibeli nanti.</p>
+                    <a href="/produk" class="btn-akun-solid" style="display:inline-block;">Lihat Semua Produk</a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML =
+            `<div class="wishlist-grid">` +
+            wishlist
+                .map(
+                    (item, idx) => `
+                <div class="wish-card">
+                    <img src="${item.image || "/images/logo-yukido.png"}" alt="${item.name}">
+                    <div>
+                        <h6>${item.name}</h6>
+                        <div class="wish-price">Rp ${Number(item.price || 0).toLocaleString("id-ID")}</div>
+                    </div>
+                    <div class="wish-actions">
+                        <a href="/produk" class="btn-akun-solid">Lihat</a>
+                        <button type="button" class="btn-akun-outline btn-remove-wish" data-index="${idx}">Hapus</button>
+                    </div>
+                </div>
+            `
+                )
+                .join("") +
+            `</div>`;
+
+        container.querySelectorAll(".btn-remove-wish").forEach((btn) => {
+            btn.addEventListener("click", function () {
+                const idx = parseInt(this.getAttribute("data-index"), 10);
+                if (!key) return;
+                let items = [];
+                try {
+                    items = JSON.parse(localStorage.getItem(key) || "[]");
+                } catch {
+                    items = [];
+                }
+                if (!isNaN(idx) && idx >= 0 && idx < items.length) {
+                    items.splice(idx, 1);
+                    localStorage.setItem(key, JSON.stringify(items));
+                }
+                loadWishlist();
+            });
+        });
     }
-    if (!isNaN(index) && index >= 0 && index < wishlist.length) {
-        wishlist.splice(index, 1);
-        localStorage.setItem(key, JSON.stringify(wishlist));
-    }
-    loadWishlist();
-};
 
-async function logoutAkun() {
-    await fetch(API_AUTH + "logout.php", { credentials: "same-origin" });
-    currentUserId = null;
-    localStorage.removeItem("yukido_active_user_id");
-    localStorage.removeItem("yukido_wishlist");
-    window.location.reload();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    loadUserSession();
-});
+    document.addEventListener("DOMContentLoaded", () => {
+        loadWishlist();
+    });
+})();

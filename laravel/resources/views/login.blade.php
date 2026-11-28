@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Akun Saya - PT. YUKIDO POWER TEKNIK</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=12">
     <link rel="stylesheet" href="{{ asset('css/login.css') }}?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <input type="hidden" id="activeUserId" value="{{ $user?->id ?? '' }}">
 
-   <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar -->
     <nav class="top-nav">
         <div class="nav-left">
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">
@@ -70,8 +72,8 @@
                 <i class="fas fa-user"></i>
             </div>
             <div>
-                <h4>Masuk / Daftar</h4>
-                <p>Kelola akun dan pesanan Anda</p>
+                <h4>{{ $user ? $user->full_name : 'Masuk / Daftar' }}</h4>
+                <p>{{ $user ? $user->email : 'Kelola akun dan pesanan Anda' }}</p>
             </div>
             <i class="fas fa-chevron-right"></i>
         </a>
@@ -150,18 +152,39 @@
         <div class="akun-wrapper">
             <h1 class="akun-page-title">Akun Saya</h1>
 
+            @if (session('auth_success'))
+                <div class="auth-msg-box msg-ok is-success" style="display:block; margin-bottom:16px;">
+                    {{ session('auth_success') }}
+                </div>
+            @endif
+
             <!-- BANNER STATUS AKUN -->
             <div class="akun-banner-card" id="akunBanner">
-                <div class="akun-banner-info">
-                    <h3 id="bannerTitle">Nikmati Diskon Spesial dan Pantau Pesanan Kamu</h3>
-                    <p id="bannerDesc">
-                        Dapatkan penawaran perkakas heavy-duty eksklusif sambil melacak pesanan dan klaim Garansi Seumur Hidup YUKIDO dengan mudah dalam satu platform.
-                    </p>
-                </div>
-                <div class="akun-banner-actions" id="bannerActions">
-                    <button type="button" class="btn-akun-outline" onclick="openAuthModal('login')">Login</button>
-                    <button type="button" class="btn-akun-solid" onclick="openAuthModal('register')">Daftar</button>
-                </div>
+                @if ($user)
+                    <div class="akun-banner-info">
+                        <h3 id="bannerTitle">Halo, {{ $user->full_name }}</h3>
+                        <p id="bannerDesc">
+                            Email: {{ $user->email }} @if($user->phone) • WhatsApp: {{ $user->phone }} @endif
+                        </p>
+                    </div>
+                    <div class="akun-banner-actions" id="bannerActions">
+                        <form method="POST" action="{{ url('/logout') }}" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-akun-outline">Keluar</button>
+                        </form>
+                    </div>
+                @else
+                    <div class="akun-banner-info">
+                        <h3 id="bannerTitle">Nikmati Diskon Spesial dan Pantau Pesanan Kamu</h3>
+                        <p id="bannerDesc">
+                            Dapatkan penawaran perkakas heavy-duty eksklusif sambil melacak pesanan dan klaim Garansi Seumur Hidup YUKIDO dengan mudah dalam satu platform.
+                        </p>
+                    </div>
+                    <div class="akun-banner-actions" id="bannerActions">
+                        <button type="button" class="btn-akun-outline" onclick="openAuthModal('login')">Login</button>
+                        <button type="button" class="btn-akun-solid" onclick="openAuthModal('register')">Daftar</button>
+                    </div>
+                @endif
             </div>
 
             <!-- KARTU TAB PESANAN & WISHLIST -->
@@ -178,24 +201,51 @@
                 <!-- ISI TAB 1: PESANAN -->
                 <div class="akun-tab-body active" id="tabPesanan">
                     <div class="akun-section-top">
-                        <h4>Order Saya (<span id="orderTotalCount">0</span>)</h4>
-                        <select id="filterOrderStatus" class="akun-status-select">
-                            <option value="all">Semua status</option>
-                            <option value="pending">Menunggu Pembayaran</option>
-                            <option value="paid">Sudah Dibayar / Diproses</option>
-                            <option value="shipped">Dikirim</option>
-                            <option value="completed">Selesai</option>
-                            <option value="cancelled">Dibatalkan</option>
-                        </select>
+                        <h4>Order Saya (<span id="orderTotalCount">{{ ($orders ?? collect())->count() }}</span>)</h4>
+                        <form method="GET" action="{{ url('/login') }}" id="orderFilterForm">
+                            <select name="status" id="filterOrderStatus" class="akun-status-select" onchange="this.form.submit()">
+                                <option value="all" {{ ($statusFilter ?? 'all') === 'all' ? 'selected' : '' }}>Semua status</option>
+                                <option value="pending" {{ ($statusFilter ?? '') === 'pending' ? 'selected' : '' }}>Menunggu Pembayaran</option>
+                                <option value="paid" {{ ($statusFilter ?? '') === 'paid' ? 'selected' : '' }}>Sudah Dibayar / Diproses</option>
+                                <option value="shipped" {{ ($statusFilter ?? '') === 'shipped' ? 'selected' : '' }}>Dikirim</option>
+                                <option value="completed" {{ ($statusFilter ?? '') === 'completed' ? 'selected' : '' }}>Selesai</option>
+                                <option value="cancelled" {{ ($statusFilter ?? '') === 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
+                            </select>
+                        </form>
                     </div>
 
                     <div id="ordersContainer">
-                        <div class="akun-empty-state">
-                            <i class="fas fa-box-open"></i>
-                            <h5>Tidak ada pesanan</h5>
-                            <p>Silakan buat pesanan untuk melihat riwayat transaksi Anda di sini.</p>
-                            <a href="{{ url('/produk') }}" class="btn-akun-solid" style="display:inline-block;">Jelajahi Katalog Produk</a>
-                        </div>
+                        @if (($orders ?? collect())->isNotEmpty())
+                            <div class="orders-list">
+                                @foreach ($orders as $order)
+                                    <div class="order-item-card" style="border: 1px solid #333; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                                            <div>
+                                                <strong>#{{ $order->order_number }}</strong>
+                                                <div style="font-size: 0.9rem; opacity: 0.85;">
+                                                    Penerima: {{ $order->recipient_name }} • Kurir: {{ $order->courier ?? '-' }}
+                                                </div>
+                                            </div>
+                                            <div style="text-align:right;">
+                                                <span class="order-status-badge">{{ strtoupper($order->order_status) }}</span>
+                                                <div style="font-weight:bold; margin-top:4px;">
+                                                    Rp {{ number_format((float) $order->grand_total, 0, ',', '.') }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="akun-empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <h5>Tidak ada pesanan</h5>
+                                <p>
+                                    {{ $user ? 'Belum ada pesanan pada akun ini untuk status yang dipilih.' : 'Silakan masuk terlebih dahulu untuk melihat riwayat transaksi Anda di sini.' }}
+                                </p>
+                                <a href="{{ url('/produk') }}" class="btn-akun-solid" style="display:inline-block;">Jelajahi Katalog Produk</a>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -239,18 +289,24 @@
 
                 <h2 class="animation" style="--i:1; --j:21;">Masuk Akun</h2>
 
-                <div id="loginMessage" class="auth-msg-box animation" style="--i:1; --j:21; display:none;"></div>
+                @if ($errors->any() && session('auth_mode', 'login') === 'login')
+                    <div id="loginMessage" class="auth-msg-box msg-err is-error animation" style="--i:1; --j:21; display:block;">
+                        {{ $errors->first() }}
+                    </div>
+                @else
+                    <div id="loginMessage" class="auth-msg-box animation" style="--i:1; --j:21; display:none;"></div>
+                @endif
 
-                <form id="loginForm">
+                <form id="loginForm" method="POST" action="{{ url('/login') }}">
                     @csrf
                     <div class="input-box animation" style="--i:2; --j:22;">
-                        <input type="text" id="loginEmail" required autocomplete="username" placeholder=" ">
+                        <input type="text" id="loginEmail" name="login" value="{{ old('login') }}" required autocomplete="username" placeholder=" ">
                         <label>Email atau Nomor WhatsApp</label>
                         <i class="fas fa-envelope"></i>
                     </div>
 
                     <div class="input-box animation" style="--i:3; --j:23;">
-                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder=" ">
+                        <input type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder=" ">
                         <label>Kata Sandi</label>
                         <button type="button" class="toggle-pass-btn" onclick="togglePassword('loginPassword', this)">
                             <i class="fas fa-eye"></i>
@@ -259,7 +315,7 @@
 
                     <div class="auth-extra-row animation" style="--i:3; --j:23;">
                         <label class="remember-chk">
-                            <input type="checkbox" id="rememberMe"> Ingat saya
+                            <input type="checkbox" id="rememberMe" name="remember" {{ old('remember') ? 'checked' : '' }}> Ingat saya
                         </label>
                         <a href="javascript:void(0)" onclick="showMsg('loginMessage', 'Fitur reset sandi akan aktif setelah integrasi OTP.', 'error')">Lupa sandi?</a>
                     </div>
@@ -298,30 +354,36 @@
 
                 <h2 class="animation" style="--i:18; --j:1;">Daftar Akun</h2>
 
-                <div id="registerMessage" class="auth-msg-box animation" style="--i:18; --j:1; display:none;"></div>
+                @if ($errors->any() && session('auth_mode') === 'register')
+                    <div id="registerMessage" class="auth-msg-box msg-err is-error animation" style="--i:18; --j:1; display:block;">
+                        {{ $errors->first() }}
+                    </div>
+                @else
+                    <div id="registerMessage" class="auth-msg-box animation" style="--i:18; --j:1; display:none;"></div>
+                @endif
 
-                <form id="registerForm">
+                <form id="registerForm" method="POST" action="{{ url('/register') }}">
                     @csrf
                     <div class="input-box animation" style="--i:19; --j:2;">
-                        <input type="text" id="regName" required autocomplete="name" placeholder=" ">
+                        <input type="text" id="regName" name="full_name" value="{{ old('full_name') }}" required autocomplete="name" placeholder=" ">
                         <label>Nama Lengkap</label>
                         <i class="fas fa-user"></i>
                     </div>
 
                     <div class="input-box animation" style="--i:20; --j:3;">
-                        <input type="email" id="regEmail" required autocomplete="email" placeholder=" ">
+                        <input type="email" id="regEmail" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder=" ">
                         <label>Email Aktif</label>
                         <i class="fas fa-envelope"></i>
                     </div>
 
                     <div class="input-box animation" style="--i:21; --j:4;">
-                        <input type="tel" id="regPhone" required autocomplete="tel" placeholder=" ">
+                        <input type="tel" id="regPhone" name="phone" value="{{ old('phone') }}" required autocomplete="tel" placeholder=" ">
                         <label>Nomor WhatsApp</label>
                         <i class="fab fa-whatsapp"></i>
                     </div>
 
                     <div class="input-box animation" style="--i:22; --j:5;">
-                        <input type="password" id="regPassword" required minlength="8" autocomplete="new-password" placeholder=" ">
+                        <input type="password" id="regPassword" name="password" required minlength="8" autocomplete="new-password" placeholder=" ">
                         <label>Kata Sandi (Min. 8 Karakter)</label>
                         <button type="button" class="toggle-pass-btn" onclick="togglePassword('regPassword', this)">
                             <i class="fas fa-eye"></i>
@@ -356,6 +418,15 @@
     </div>
 
     <script src="{{ asset('js/script.js') }}"></script>
-    <script src="{{ asset('js/login-api.js') }}?v=1"></script>
+    <script src="{{ asset('js/login-api.js') }}?v=4"></script>
+    @if ($errors->any() && session('auth_mode'))
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                if (typeof openAuthModal === "function") {
+                    openAuthModal("{{ session('auth_mode') }}");
+                }
+            });
+        </script>
+    @endif
 </body>
 </html>
