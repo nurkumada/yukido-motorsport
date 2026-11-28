@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akun Saya - PT. YUKIDO POWER TEKNIK</title>
-    <link rel="stylesheet" href="css/style.css?v=12">
-    <link rel="stylesheet" href="css/login.css?v=1">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=12">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -13,137 +13,137 @@
    <!-- Top Navigation Bar -->
     <nav class="top-nav">
         <div class="nav-left">
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i> 
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">
+                <i class="fas fa-bars"></i>
             </button>
-        <a href="index.html" class="logo">
-            <img src="images/logo-yukido.png" alt="YUKIDO Logo" class="logo-img">
-            <span class="logo-icon"></span>
-            <span class="logo-text"> YUKIDO </span>
-            <span class="logo-sub">ユキドジャパンテクノロジ</span>
-        </a>
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO Logo" class="logo-img">
+                <span class="logo-icon"></span>
+                <span class="logo-text"> YUKIDO </span>
+                <span class="logo-sub">ユキドジャパンテクノロジ</span>
+            </a>
         </div>
-        
+
         <div class="nav-center">
             <div class="search-bar">
                 <i class="fas fa-search"></i>
                 <input type="text" placeholder="Pencarian">
             </div>
         </div>
-        
-        <div class="nav-right">            
+
+        <div class="nav-right">
             <div class="nav-icons">
-                <a href="keranjang.html" class="icon-btn cart-btn">
+                <a href="{{ url('/keranjang') }}" class="icon-btn cart-btn" aria-label="Keranjang Belanja">
                     <i class="fas fa-shopping-cart"></i>
                 </a>
-                <button class="btn-cs">
+                <button class="btn-cs" type="button">
                     <i class="fas fa-headset"></i> BANTUAN CS
                 </button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none; color: inherit;">
+                <a href="{{ url('/login') }}" class="icon-btn" style="text-decoration: none; color: inherit;" aria-label="Masuk atau Akun">
                     <i class="fas fa-user"></i>
                 </a>
             </div>
         </div>
     </nav>
 
-     <!-- ================= SIDEBAR GLASSY ================= -->
-<aside class="sidebar" id="sidebar" aria-hidden="true">
+    <!-- ================= SIDEBAR GLASSY ================= -->
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
 
-    <div class="sidebar-header">
-        <a href="index.html" class="sidebar-brand">
-            <img src="images/logo-yukido.png" alt="YUKIDO">
-            <span>
-                <strong>YUKIDO</strong>
-                <small>POWER TEKNIK</small>
-            </span>
-        </a>
-
-        <button class="sidebar-close" id="sidebarClose"
-                type="button" aria-label="Tutup menu">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-
-    <!-- LOGIN / AKUN -->
-    <a href="login.html" class="sidebar-welcome">
-        <div class="sidebar-welcome-icon">
-            <i class="fas fa-user"></i>
-        </div>
-        <div>
-            <h4>Masuk / Daftar</h4>
-            <p>Kelola akun dan pesanan Anda</p>
-        </div>
-        <i class="fas fa-chevron-right"></i>
-    </a>
-
-    <!-- MENU NAVIGASI -->
-    <nav class="sidebar-menu">
-
-        <a href="index.html" class="menu-item">
-            <i class="fas fa-house"></i>
-            <span>Beranda</span>
-        </a>
-
-        <a href="produk.html" class="menu-item">
-            <i class="fas fa-cube"></i>
-            <span>Semua Produk</span>
-            <i class="fas fa-chevron-right menu-arrow"></i>
-        </a>
-
-        <a href="kategori-produk.html" class="menu-item">
-            <i class="fas fa-layer-group"></i>
-            <span>Kategori Produk</span>
-            <i class="fas fa-chevron-right menu-arrow"></i>
-        </a>
-
-        <a href="garansi.html" class="menu-item">
-            <i class="fas fa-shield-alt"></i>
-            <span>Klaim Garansi</span>
-        </a>
-
-        <a href="gallery.html" class="menu-item">
-            <i class="fas fa-images"></i>
-            <span>Gallery</span>
-        </a>
-
-        <a href="lokasi.html" class="menu-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Lokasi</span>
-        </a>
-
-        <a href="keranjang.html" class="menu-item">
-            <i class="fas fa-shopping-cart"></i>
-            <span>Keranjang</span>
-            <span class="menu-badge" id="sidebarCartBadge">0 Item</span>
-        </a>
-
-        <a href="login.html" class="menu-item">
-            <i class="fas fa-user-circle"></i>
-            <span>Akun</span>
-        </a>
-
-    </nav>
-
-    <!-- TELEMETRY -->
-    <div class="sidebar-footer">
-        <div class="telemetry-card">
-            <div class="telemetry-icon">
-                <i class="fas fa-gauge-high"></i>
-            </div>
-            <div class="telemetry-info">
-                <strong>YUKIDO TELEMETRY</strong>
+        <div class="sidebar-header">
+            <a href="{{ url('/') }}" class="sidebar-brand">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                 <span>
-                    <i class="telemetry-dot"></i>
-                    ONLINE
+                    <strong>YUKIDO</strong>
+                    <small>POWER TEKNIK</small>
                 </span>
+            </a>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    type="button" aria-label="Tutup menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- LOGIN / AKUN -->
+        <a href="{{ url('/login') }}" class="sidebar-welcome">
+            <div class="sidebar-welcome-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <h4>Masuk / Daftar</h4>
+                <p>Kelola akun dan pesanan Anda</p>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+
+        <!-- MENU NAVIGASI -->
+        <nav class="sidebar-menu">
+
+            <a href="{{ url('/') }}" class="menu-item">
+                <i class="fas fa-house"></i>
+                <span>Beranda</span>
+            </a>
+
+            <a href="{{ url('/produk') }}" class="menu-item">
+                <i class="fas fa-cube"></i>
+                <span>Semua Produk</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </a>
+
+            <a href="{{ url('/kategori-produk') }}" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Kategori Produk</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </a>
+
+            <a href="{{ url('/garansi') }}" class="menu-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Klaim Garansi</span>
+            </a>
+
+            <a href="{{ url('/gallery') }}" class="menu-item">
+                <i class="fas fa-images"></i>
+                <span>Gallery</span>
+            </a>
+
+            <a href="{{ url('/lokasi') }}" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Lokasi</span>
+            </a>
+
+            <a href="{{ url('/keranjang') }}" class="menu-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Keranjang</span>
+                <span class="menu-badge" id="sidebarCartBadge">0 Item</span>
+            </a>
+
+            <a href="{{ url('/login') }}" class="menu-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Akun</span>
+            </a>
+
+        </nav>
+
+        <!-- TELEMETRY -->
+        <div class="sidebar-footer">
+            <div class="telemetry-card">
+                <div class="telemetry-icon">
+                    <i class="fas fa-gauge-high"></i>
+                </div>
+                <div class="telemetry-info">
+                    <strong>YUKIDO TELEMETRY</strong>
+                    <span>
+                        <i class="telemetry-dot"></i>
+                        ONLINE
+                    </span>
+                </div>
             </div>
         </div>
-    </div>
 
-</aside>
+    </aside>
 
-<!-- BACKDROP -->
-<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <!-- BACKDROP -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
     <!-- KONTEN UTAMA AKUN SAYA -->
     <main class="main-content">
@@ -194,7 +194,7 @@
                             <i class="fas fa-box-open"></i>
                             <h5>Tidak ada pesanan</h5>
                             <p>Silakan buat pesanan untuk melihat riwayat transaksi Anda di sini.</p>
-                            <a href="produk.html" class="btn-akun-solid" style="display:inline-block;">Jelajahi Katalog Produk</a>
+                            <a href="{{ url('/produk') }}" class="btn-akun-solid" style="display:inline-block;">Jelajahi Katalog Produk</a>
                         </div>
                     </div>
                 </div>
@@ -210,7 +210,7 @@
                             <i class="far fa-heart"></i>
                             <h5>Wishlist masih kosong</h5>
                             <p>Simpan perkakas favorit Anda dari katalog untuk dibeli nanti.</p>
-                            <a href="produk.html" class="btn-akun-solid" style="display:inline-block;">Lihat Semua Produk</a>
+                            <a href="{{ url('/produk') }}" class="btn-akun-solid" style="display:inline-block;">Lihat Semua Produk</a>
                         </div>
                     </div>
                 </div>
@@ -233,7 +233,7 @@
             <!-- FORM 1: LOGIN (KIRI) -->
             <div class="form-box Login">
                 <div class="auth-mini-brand animation" style="--i:0; --j:20;">
-                    <img src="images/logo-yukido.png" alt="YUKIDO">
+                    <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                     <span>YUKIDO<b>®</b></span>
                 </div>
 
@@ -242,6 +242,7 @@
                 <div id="loginMessage" class="auth-msg-box animation" style="--i:1; --j:21; display:none;"></div>
 
                 <form id="loginForm">
+                    @csrf
                     <div class="input-box animation" style="--i:2; --j:22;">
                         <input type="text" id="loginEmail" required autocomplete="username" placeholder=" ">
                         <label>Email atau Nomor WhatsApp</label>
@@ -278,7 +279,7 @@
                 <div class="neon-lamp-wrap animation" style="--i:0; --j:20;">
                     <div class="neon-ring"></div>
                     <div class="neon-core">
-                        <img src="images/logo-yukido.png" alt="YUKIDO">
+                        <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                     </div>
                 </div>
                 <span class="info-pill animation" style="--i:1; --j:21;">JAPAN TECHNOLOGY</span>
@@ -291,7 +292,7 @@
             <!-- FORM 2: REGISTER (KANAN) -->
             <div class="form-box Register">
                 <div class="auth-mini-brand animation" style="--i:17; --j:0;">
-                    <img src="images/logo-yukido.png" alt="YUKIDO">
+                    <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                     <span>YUKIDO<b>®</b></span>
                 </div>
 
@@ -300,6 +301,7 @@
                 <div id="registerMessage" class="auth-msg-box animation" style="--i:18; --j:1; display:none;"></div>
 
                 <form id="registerForm">
+                    @csrf
                     <div class="input-box animation" style="--i:19; --j:2;">
                         <input type="text" id="regName" required autocomplete="name" placeholder=" ">
                         <label>Nama Lengkap</label>
@@ -341,19 +343,19 @@
                 <div class="neon-lamp-wrap animation" style="--i:17; --j:0;">
                     <div class="neon-ring"></div>
                     <div class="neon-core">
-                        <img src="images/logo-yukido.png" alt="YUKIDO">
+                        <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                     </div>
                 </div>
                 <span class="info-pill animation" style="--i:18; --j:1;">OFFICIAL MEMBER</span>
                 <h2 class="animation" style="--i:19; --j:2;">GABUNG BERSAMA YUKIDO!</h2>
                 <p class="animation" style="--i:20; --j:3;">
-                    Daftar gratis untuk akses cepat 200+ katalog perkakas bengkel & industri serta garansi tukar baru resmi.
+                    Daftar gratis untuk akses cepat 200+ katalog perkakas bengkel &amp; industri serta garansi tukar baru resmi.
                 </p>
             </div>
         </div>
     </div>
 
-    <script src="js/script.js"></script>
-    <script src="js/login-api.js?v=1"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
+    <script src="{{ asset('js/login-api.js') }}?v=1"></script>
 </body>
 </html>

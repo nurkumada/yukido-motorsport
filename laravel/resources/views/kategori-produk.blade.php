@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kategori Produk - YUKIDO Motorsport</title>
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Top Navigation -->
     <nav class="top-nav">
         <div class="nav-left">
-            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
-            <a href="index.html" class="logo">
-                <img src="images/logo-yukido.png" alt="YUKIDO Motorsport Logo" class="logo-img">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu"><i class="fas fa-bars"></i></button>
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO Motorsport Logo" class="logo-img">
                 <span class="logo-icon"></span>
                 <span class="logo-text">YUKIDO</span>
                 <span class="logo-sub">ユキドジャパンテクノロジ</span>
@@ -27,11 +27,11 @@
         </div>
         <div class="nav-right">
             <div class="nav-icons">
-                <a href="keranjang.html" class="icon-btn cart-btn">
+                <a href="{{ url('/keranjang') }}" class="icon-btn cart-btn" aria-label="Keranjang Belanja">
                     <i class="fas fa-shopping-cart"></i>
                 </a>
-                <button class="btn-cs"><i class="fas fa-headset"></i> BANTUAN CS</button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none; color: inherit;">
+                <button class="btn-cs" type="button"><i class="fas fa-headset"></i> BANTUAN CS</button>
+                <a href="{{ url('/login') }}" class="icon-btn" style="text-decoration: none; color: inherit;" aria-label="Masuk atau Akun">
                     <i class="fas fa-user"></i>
                 </a>
             </div>
@@ -41,8 +41,8 @@
     <!-- ================= SIDEBAR GLASSY ================= -->
     <aside class="sidebar" id="sidebar" aria-hidden="true">
         <div class="sidebar-header">
-            <a href="index.html" class="sidebar-brand">
-                <img src="images/logo-yukido.png" alt="YUKIDO">
+            <a href="{{ url('/') }}" class="sidebar-brand">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                 <span>
                     <strong>YUKIDO</strong>
                     <small>POWER TEKNIK</small>
@@ -55,7 +55,7 @@
         </div>
 
         <!-- LOGIN / AKUN -->
-        <a href="login.html" class="sidebar-welcome">
+        <a href="{{ url('/login') }}" class="sidebar-welcome">
             <div class="sidebar-welcome-icon">
                 <i class="fas fa-user"></i>
             </div>
@@ -68,45 +68,45 @@
 
         <!-- MENU NAVIGASI -->
         <nav class="sidebar-menu">
-            <a href="index.html" class="menu-item">
+            <a href="{{ url('/') }}" class="menu-item">
                 <i class="fas fa-house"></i>
                 <span>Beranda</span>
             </a>
 
-            <a href="produk.html" class="menu-item">
+            <a href="{{ url('/produk') }}" class="menu-item">
                 <i class="fas fa-cube"></i>
                 <span>Semua Produk</span>
                 <i class="fas fa-chevron-right menu-arrow"></i>
             </a>
 
-            <a href="kategori-produk.html" class="menu-item">
+            <a href="{{ url('/kategori-produk') }}" class="menu-item">
                 <i class="fas fa-layer-group"></i>
                 <span>Kategori Produk</span>
                 <i class="fas fa-chevron-right menu-arrow"></i>
             </a>
 
-            <a href="garansi.html" class="menu-item">
+            <a href="{{ url('/garansi') }}" class="menu-item">
                 <i class="fas fa-shield-alt"></i>
                 <span>Klaim Garansi</span>
             </a>
 
-            <a href="gallery.html" class="menu-item">
+            <a href="{{ url('/gallery') }}" class="menu-item">
                 <i class="fas fa-images"></i>
                 <span>Gallery</span>
             </a>
 
-            <a href="lokasi.html" class="menu-item">
+            <a href="{{ url('/lokasi') }}" class="menu-item">
                 <i class="fas fa-map-marker-alt"></i>
                 <span>Lokasi</span>
             </a>
 
-            <a href="keranjang.html" class="menu-item">
+            <a href="{{ url('/keranjang') }}" class="menu-item">
                 <i class="fas fa-shopping-cart"></i>
                 <span>Keranjang</span>
                 <span class="menu-badge" id="sidebarCartBadge">0 Item</span>
             </a>
 
-            <a href="login.html" class="menu-item">
+            <a href="{{ url('/login') }}" class="menu-item">
                 <i class="fas fa-user-circle"></i>
                 <span>Akun</span>
             </a>
@@ -177,8 +177,8 @@
                 <h2>BUTUH REKOMENDASI PERKAKAS YANG TEPAT UNTUK PEKERJAAN ANDA?</h2>
                 <p>Konsultasikan kebutuhan alat kerja bengkel, konstruksi, dan industri Anda bersama tim teknis YUKIDO — didukung standar Japan Technology serta Garansi Service Seumur Hidup.</p>
                 <div class="cta-buttons">
-                    <a href="dukungan-ahm.html" class="btn-primary"><i class="fas fa-comments"></i> KONSULTASI GRATIS</a>
-                    <a href="produk.html" class="btn-secondary">LIHAT SEMUA PRODUK</a>
+                    <a href="{{ url('/dukungan-ahm') }}" class="btn-primary"><i class="fas fa-comments"></i> KONSULTASI GRATIS</a>
+                    <a href="{{ url('/produk') }}" class="btn-secondary">LIHAT SEMUA PRODUK</a>
                 </div>
             </div>
         </section>
@@ -204,10 +204,10 @@
                 <div class="footer-col footer-sitemap">
                     <h3>SITEMAP &amp; SUPPORT</h3>
                     <ul>
-                        <li><a href="produk.html">E-KATALOG PRODUK</a></li>
-                        <li><a href="lokasi.html">LOKASI &amp; BENGKEL</a></li>
-                        <li><a href="garansi.html">KLAIM GARANSI</a></li>
-                        <li><a href="tim-balap.html">TIM BALAP YUKIDO</a></li>
+                        <li><a href="{{ url('/produk') }}">E-KATALOG PRODUK</a></li>
+                        <li><a href="{{ url('/lokasi') }}">LOKASI &amp; BENGKEL</a></li>
+                        <li><a href="{{ url('/garansi') }}">KLAIM GARANSI</a></li>
+                        <li><a href="{{ url('/tim-balap') }}">TIM BALAP YUKIDO</a></li>
                     </ul>
                 </div>
 
@@ -218,7 +218,7 @@
                         <h3>OFFICIAL STORE</h3>
                         <div class="store-badges">
                             <a href="#" target="_blank" rel="noopener noreferrer" class="store-badge tokped-btn">
-                                <img src="images/tokopedia.png" alt="Tokopedia" class="icon-tokped-asli"> Tokopedia
+                                <img src="{{ asset('images/tokopedia.png') }}" alt="Tokopedia" class="icon-tokped-asli"> Tokopedia
                             </a>
                             <a href="https://www.tiktok.com/@pt.yukido.power.teknik?_r=1&_t=ZS-9BI6FlRFsXa" target="_blank" rel="noopener noreferrer" class="store-badge tiktok-btn">
                                 <i class="fab fa-tiktok"></i> TikTok Shop
@@ -278,11 +278,13 @@
         </div>
     </div>
 
-    <script src="js/layout.js"></script>
-    <script src="js/script.js"></script>
+    <script src="{{ asset('js/layout.js') }}"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
     <script>
-        const CATEGORY_API = "../backend/categories/index.php";
-        const PRODUCT_API = "../backend/products/index.php";
+        const CATEGORY_API = "{{ url('/api/categories') }}";
+        const PRODUCT_API = "{{ url('/api/products') }}";
+        const PRODUK_PAGE_URL = "{{ url('/produk') }}";
+        const defaultCategoryImage = "{{ asset('images/yukido.png') }}";
 
         const kategoriGrid = document.getElementById("kategoriGrid");
         const categorySubtitle = document.getElementById("categorySubtitle");
@@ -325,19 +327,29 @@
             "Inverter": "fa-bolt"
         };
 
-        const defaultCategoryImage = "images/yukido.png";
-
         function getCategoryImage(path) {
             if (!path) return defaultCategoryImage;
             if (/^https?:\/\//i.test(path)) return path;
-            return path.startsWith("/") ? path : path.replace(/^\.?\//, "");
+
+            const clean = String(path)
+                .replace(/\\/g, "/")
+                .replace(/^(\.\/|\.\.\/|frontend\/|public\/)/, "")
+                .replace(/^\/+/, "");
+
+            if (clean.startsWith("storage/")) {
+                return "/" + clean;
+            }
+            if (clean.startsWith("uploads/")) {
+                return "/storage/" + clean;
+            }
+            return "/" + clean;
         }
 
         async function loadCategoryPage() {
             try {
                 const [categoryResponse, productResponse] = await Promise.all([
-                    fetch(CATEGORY_API),
-                    fetch(PRODUCT_API)
+                    fetch(CATEGORY_API, { headers: { "Accept": "application/json" } }),
+                    fetch(PRODUCT_API, { headers: { "Accept": "application/json" } })
                 ]);
 
                 if (!categoryResponse.ok || !productResponse.ok) {
@@ -387,7 +399,7 @@
                         `Jelajahi berbagai produk ${category.name} dari YUKIDO untuk kebutuhan bengkel, otomotif, dan industri.`;
 
                     const icon = categoryIcons[category.name] || "fa-layer-group";
-                    const categoryUrl = `produk.html?category=${encodeURIComponent(category.id)}`;
+                    const categoryUrl = `${PRODUK_PAGE_URL}?category=${encodeURIComponent(category.id)}`;
 
                     return `
                         <div class="kategori-detail-card">

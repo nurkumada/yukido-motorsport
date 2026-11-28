@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Produk - YUKIDO Motorsport</title>
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=10">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -150,16 +150,16 @@
 
 <nav class="top-nav">
     <div class="nav-left">
-        <a href="produk.html" class="logo">
+        <a href="{{ url('/produk') }}" class="logo">
             <span class="logo-text">YUKIDO</span>
         </a>
     </div>
 
     <div class="nav-right" style="display: flex; align-items: center; gap: 20px;">
-        <a href="keranjang.html" style="color:white;text-decoration:none;">
+        <a href="{{ url('/keranjang') }}" style="color:white;text-decoration:none;">
             <i class="fas fa-shopping-cart"></i> Keranjang
         </a>
-        <a href="produk.html" style="color:white;text-decoration:none;">
+        <a href="{{ url('/produk') }}" style="color:white;text-decoration:none;">
             <i class="fas fa-store"></i> Katalog Produk
         </a>
     </div>
@@ -167,7 +167,7 @@
 
 <main class="detail-container">
 
-    <a href="produk.html" class="back-link">
+    <a href="{{ url('/produk') }}" class="back-link">
         <i class="fas fa-arrow-left"></i> Kembali ke katalog
     </a>
 
@@ -183,8 +183,12 @@
 </main>
 
 <script>
-const API_URL = "../backend/products/detail.php";
-const CART_ADD_API = "../backend/cart/add.php";
+const API_URL = "{{ url('/api/products/detail') }}";
+const CART_ADD_API = "{{ url('/api/cart/add') }}";
+const DEFAULT_IMAGE = "{{ asset('images/yukido.png') }}";
+const LOGIN_URL = "{{ url('/login') }}";
+const CART_URL = "{{ url('/keranjang') }}";
+
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
@@ -210,19 +214,23 @@ function safeText(value) {
 
 function getImagePath(path) {
     if (!path) {
-        return "images/yukido.png";
+        return DEFAULT_IMAGE;
     }
     if (/^https?:\/\//i.test(path)) {
         return path;
     }
-    const clean = String(path).replace(/\\/g, "/").replace(/^(\.\/|frontend\/)/, "");
-    if (clean.startsWith("../") || clean.startsWith("/")) {
-        return clean;
+    const clean = String(path)
+        .replace(/\\/g, "/")
+        .replace(/^(\.\/|\.\.\/|frontend\/|public\/)/, "")
+        .replace(/^\/+/, "");
+
+    if (clean.startsWith("storage/")) {
+        return "/" + clean;
     }
     if (clean.startsWith("uploads/")) {
-        return "../" + clean;
+        return "/storage/" + clean;
     }
-    return clean;
+    return "/" + clean;
 }
 
 function getTikTokEmbed(url) {
@@ -260,7 +268,10 @@ async function handleAddToCart(id, maxStock) {
     try {
         const response = await fetch(CART_ADD_API, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
             credentials: "same-origin",
             body: JSON.stringify({
                 product_id: Number(id),
@@ -270,7 +281,7 @@ async function handleAddToCart(id, maxStock) {
 
         if (response.status === 401) {
             alert("Silakan login terlebih dahulu untuk menambahkan produk ke keranjang.");
-            window.location.href = "login.html";
+            window.location.href = LOGIN_URL;
             return;
         }
 
@@ -281,7 +292,7 @@ async function handleAddToCart(id, maxStock) {
         }
 
         if (confirm("Produk berhasil ditambahkan ke keranjang! Lihat keranjang sekarang?")) {
-            window.location.href = "keranjang.html";
+            window.location.href = CART_URL;
         }
     } catch (error) {
         alert(error.message || "Gagal terhubung ke server.");
@@ -300,7 +311,10 @@ async function loadProduct() {
     try {
         const response = await fetch(
             `${API_URL}?id=${encodeURIComponent(productId)}`,
-            { credentials: "same-origin" }
+            {
+                headers: { "Accept": "application/json" },
+                credentials: "same-origin"
+            }
         );
 
         const result = await response.json();
@@ -314,7 +328,7 @@ async function loadProduct() {
 
         const image = product.images?.length
             ? getImagePath(product.images[0].image_path)
-            : "images/yukido.png";
+            : DEFAULT_IMAGE;
 
         const warranty = product.warranty_type === "lifetime"
             ? "Garansi Seumur Hidup"
@@ -329,7 +343,7 @@ async function loadProduct() {
                         src="${safeText(image)}"
                         alt="${safeText(product.name)}"
                         class="detail-image"
-                        onerror="this.onerror=null; this.src='images/yukido.png';"
+                        onerror="this.onerror=null; this.src='${safeText(DEFAULT_IMAGE)}';"
                     >
                 </div>
 

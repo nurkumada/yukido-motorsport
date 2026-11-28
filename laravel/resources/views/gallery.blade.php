@@ -4,163 +4,163 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tim Balap YUKIDO - Factory Racing Division</title>
-    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=9">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-     <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar -->
     <nav class="top-nav">
         <div class="nav-left">
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i> 
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">
+                <i class="fas fa-bars"></i>
             </button>
-        <a href="index.html" class="logo">
-            <img src="images/logo-yukido.png" alt="YUKIDO Motorsport Logo" class="logo-img">
-            <span class="logo-icon"></span>
-            <span class="logo-text">YUKIDO</span>
-            <span class="logo-sub">ユキドジャパンテクノロジ</span>
-        </a>
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO Motorsport Logo" class="logo-img">
+                <span class="logo-icon"></span>
+                <span class="logo-text">YUKIDO</span>
+                <span class="logo-sub">ユキドジャパンテクノロジ</span>
+            </a>
         </div>
-        
+
         <div class="nav-center">
             <div class="search-bar">
                 <i class="fas fa-search"></i>
                 <input type="text" placeholder="Pencarian">
             </div>
         </div>
-        
-        <div class="nav-right">            
+
+        <div class="nav-right">
             <div class="nav-icons">
-                <a href="keranjang.html" class="icon-btn cart-btn">
+                <a href="{{ url('/keranjang') }}" class="icon-btn cart-btn" aria-label="Keranjang Belanja">
                     <i class="fas fa-shopping-cart"></i>
                 </a>
-                <button class="btn-cs">
+                <button class="btn-cs" type="button">
                     <i class="fas fa-headset"></i> BANTUAN CS
                 </button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none; color: inherit;">
+                <a href="{{ url('/login') }}" class="icon-btn" style="text-decoration: none; color: inherit;" aria-label="Masuk atau Akun">
                     <i class="fas fa-user"></i>
                 </a>
             </div>
         </div>
     </nav>
 
-     <!-- ================= SIDEBAR GLASSY ================= -->
-<aside class="sidebar" id="sidebar" aria-hidden="true">
+    <!-- ================= SIDEBAR GLASSY ================= -->
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
 
-    <div class="sidebar-header">
-        <a href="index.html" class="sidebar-brand">
-            <img src="images/logo-yukido.png" alt="YUKIDO">
-            <span>
-                <strong>YUKIDO</strong>
-                <small>POWER TEKNIK</small>
-            </span>
-        </a>
-
-        <button class="sidebar-close" id="sidebarClose"
-                type="button" aria-label="Tutup menu">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-
-    <!-- LOGIN / AKUN -->
-    <a href="login.html" class="sidebar-welcome">
-        <div class="sidebar-welcome-icon">
-            <i class="fas fa-user"></i>
-        </div>
-        <div>
-            <h4>Masuk / Daftar</h4>
-            <p>Kelola akun dan pesanan Anda</p>
-        </div>
-        <i class="fas fa-chevron-right"></i>
-    </a>
-
-    <!-- MENU NAVIGASI -->
-    <nav class="sidebar-menu">
-
-        <a href="index.html" class="menu-item">
-            <i class="fas fa-house"></i>
-            <span>Beranda</span>
-        </a>
-
-        <a href="produk.html" class="menu-item">
-            <i class="fas fa-cube"></i>
-            <span>Semua Produk</span>
-            <i class="fas fa-chevron-right menu-arrow"></i>
-        </a>
-
-        <a href="kategori-produk.html" class="menu-item">
-            <i class="fas fa-layer-group"></i>
-            <span>Kategori Produk</span>
-            <i class="fas fa-chevron-right menu-arrow"></i>
-        </a>
-
-        <a href="garansi.html" class="menu-item">
-            <i class="fas fa-shield-alt"></i>
-            <span>Klaim Garansi</span>
-        </a>
-
-        <a href="gallery.html" class="menu-item">
-            <i class="fas fa-images"></i>
-            <span>Gallery</span>
-        </a>
-
-        <a href="lokasi.html" class="menu-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Lokasi</span>
-        </a>
-
-        <a href="keranjang.html" class="menu-item">
-            <i class="fas fa-shopping-cart"></i>
-            <span>Keranjang</span>
-            <span class="menu-badge" id="sidebarCartBadge">0 Item</span>
-        </a>
-
-        <a href="login.html" class="menu-item">
-            <i class="fas fa-user-circle"></i>
-            <span>Akun</span>
-        </a>
-
-    </nav>
-
-    <!-- TELEMETRY -->
-    <div class="sidebar-footer">
-        <div class="telemetry-card">
-            <div class="telemetry-icon">
-                <i class="fas fa-gauge-high"></i>
-            </div>
-            <div class="telemetry-info">
-                <strong>YUKIDO TELEMETRY</strong>
+        <div class="sidebar-header">
+            <a href="{{ url('/') }}" class="sidebar-brand">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO">
                 <span>
-                    <i class="telemetry-dot"></i>
-                    ONLINE
+                    <strong>YUKIDO</strong>
+                    <small>POWER TEKNIK</small>
                 </span>
+            </a>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    type="button" aria-label="Tutup menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- LOGIN / AKUN -->
+        <a href="{{ url('/login') }}" class="sidebar-welcome">
+            <div class="sidebar-welcome-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <h4>Masuk / Daftar</h4>
+                <p>Kelola akun dan pesanan Anda</p>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+
+        <!-- MENU NAVIGASI -->
+        <nav class="sidebar-menu">
+
+            <a href="{{ url('/') }}" class="menu-item">
+                <i class="fas fa-house"></i>
+                <span>Beranda</span>
+            </a>
+
+            <a href="{{ url('/produk') }}" class="menu-item">
+                <i class="fas fa-cube"></i>
+                <span>Semua Produk</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </a>
+
+            <a href="{{ url('/kategori-produk') }}" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Kategori Produk</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </a>
+
+            <a href="{{ url('/garansi') }}" class="menu-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Klaim Garansi</span>
+            </a>
+
+            <a href="{{ url('/gallery') }}" class="menu-item">
+                <i class="fas fa-images"></i>
+                <span>Gallery</span>
+            </a>
+
+            <a href="{{ url('/lokasi') }}" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Lokasi</span>
+            </a>
+
+            <a href="{{ url('/keranjang') }}" class="menu-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Keranjang</span>
+                <span class="menu-badge" id="sidebarCartBadge">0 Item</span>
+            </a>
+
+            <a href="{{ url('/login') }}" class="menu-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Akun</span>
+            </a>
+
+        </nav>
+
+        <!-- TELEMETRY -->
+        <div class="sidebar-footer">
+            <div class="telemetry-card">
+                <div class="telemetry-icon">
+                    <i class="fas fa-gauge-high"></i>
+                </div>
+                <div class="telemetry-info">
+                    <strong>YUKIDO TELEMETRY</strong>
+                    <span>
+                        <i class="telemetry-dot"></i>
+                        ONLINE
+                    </span>
+                </div>
             </div>
         </div>
-    </div>
 
-</aside>
+    </aside>
 
-<!-- BACKDROP -->
-<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <!-- BACKDROP -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
     <!-- Main Content -->
     <main class="main-content">
-        
+
         <!-- Hero Section -->
         <section class="tim-hero">
             <div class="tim-hero-content">
-                <div class="breadcrumb" style="margin-bottom: 15px;"><span class="dot red"></span> R&D CIRCUIT LABORATORY // ONEPRIX & KEJURDA SERIES</div>
+                <div class="breadcrumb" style="margin-bottom: 15px;"><span class="dot red"></span> R&amp;D CIRCUIT LABORATORY // ONEPRIX &amp; KEJURDA SERIES</div>
                 <div class="section-badge" style="margin-bottom: 15px;">PRECISION BORN FROM ASPHALT</div>
                 <h1 class="page-title" style="font-size: 48px; line-height: 1.1;">YUKIDO <span class="text-red">FACTORY RACING</span><br>DIVISION</h1>
                 <p class="page-subtitle" style="max-width: 600px; margin: 20px 0;">Bukan sekadar tim balap, melainkan divisi laboratorium berjalan tempat toleransi suku cadang YUKIDO diuji melampaui batas wajar. Kami menyiksa cakram rem CNC, titanium header, dan suspensi mono-subtank di temperatur ekstrem lintasan aspal kompetitif sebelum masuk ke jalur produksi massal.</p>
-                
+
                 <div class="hero-stats">
                     <div class="stat-box">
                         <span class="stat-label">KATEGORI UTAMA</span>
-                        <span class="stat-val">MP1 & 250CC</span>
+                        <span class="stat-val">MP1 &amp; 250CC</span>
                     </div>
                     <div class="stat-box">
-                        <span class="stat-label">R&D LAB LINTASAN</span>
+                        <span class="stat-label">R&amp;D LAB LINTASAN</span>
                         <span class="stat-val">14.800+ RPM</span>
                     </div>
                     <div class="stat-box">
@@ -182,8 +182,8 @@
         <section class="container-section">
             <div class="section-header-row">
                 <div>
-                    <div class="section-badge">DATA PADDOCK & ROSTER RESMI</div>
-                    <h2 class="section-title">PEMBALAP & KRU INTI LAPANGAN</h2>
+                    <div class="section-badge">DATA PADDOCK &amp; ROSTER RESMI</div>
+                    <h2 class="section-title">PEMBALAP &amp; KRU INTI LAPANGAN</h2>
                 </div>
                 <p class="section-description">Sinergi ketat pembalap berpengalaman nasional dengan kepala mekanik telemetri berstandar sirkuit FIM.</p>
             </div>
@@ -203,8 +203,8 @@
                         <h3>Reza "Speed" Pratama</h3>
                         <p>Fokus kompetisi Underbone 150cc Tune-Up. Dikenal dengan karakter pengereman sangat agresif mendekati apex tikungan tajam (late braking specialist).</p>
                         <div class="team-specs">
-                            <span>Spesialisasi R&D:</span>
-                            <span>Brake Rotor Heat Dissipation & Clutch Bite Torque</span>
+                            <span>Spesialisasi R&amp;D:</span>
+                            <span>Brake Rotor Heat Dissipation &amp; Clutch Bite Torque</span>
                         </div>
                     </div>
                 </div>
@@ -223,8 +223,8 @@
                         <h3>Dimas Arya #27</h3>
                         <p>Mengembangkan riset aerodinamika sasis dan stabilitas suspensi mono-subtank kecepatan tinggi pada lintasan lurus dan tikungan rolling berkecepatan tinggi.</p>
                         <div class="team-specs">
-                            <span>Spesialisasi R&D:</span>
-                            <span>High-Speed Damping & Monoshock Sub-Tank Rebound</span>
+                            <span>Spesialisasi R&amp;D:</span>
+                            <span>High-Speed Damping &amp; Monoshock Sub-Tank Rebound</span>
                         </div>
                     </div>
                 </div>
@@ -239,12 +239,12 @@
                         </div>
                     </div>
                     <div class="team-info">
-                        <span class="team-role">KEPALA RISET MEKANIK & TELEMETRI</span>
+                        <span class="team-role">KEPALA RISET MEKANIK &amp; TELEMETRI</span>
                         <h3>Bambang Sujiwo</h3>
                         <p>Otak di balik formula setelan kompresi mesin, mapping ECU balap, serta analisis metalurgi durabilitas suku cadang YUKIDO setelah balapan.</p>
                         <div class="team-specs">
                             <span>Metrik Analisis:</span>
-                            <span>Micro-Tolerance Wear & Exhaust Gas Temp Telemetry</span>
+                            <span>Micro-Tolerance Wear &amp; Exhaust Gas Temp Telemetry</span>
                         </div>
                     </div>
                 </div>
@@ -310,8 +310,8 @@
         <section class="container-section">
             <div class="section-header-row">
                 <div>
-                    <div class="section-badge">OFFICIAL RACE LOG & RESULTS</div>
-                    <h2 class="section-title">CATATAN PODIUM & PRESTASI</h2>
+                    <div class="section-badge">OFFICIAL RACE LOG &amp; RESULTS</div>
+                    <h2 class="section-title">CATATAN PODIUM &amp; PRESTASI</h2>
                 </div>
                 <span class="section-sub">VERIFIED INDEPENDENT SCRUTINEERING</span>
             </div>
@@ -343,7 +343,7 @@
             <div class="section-header-row">
                 <div>
                     <div class="section-badge">REAL PADDOCK ACTION</div>
-                    <h2 class="section-title">GALERI LINTASAN BALAP SENTUL & SUBANG</h2>
+                    <h2 class="section-title">GALERI LINTASAN BALAP SENTUL &amp; SUBANG</h2>
                 </div>
                 <span class="section-sub">Foto Resmi Sirkuit 2024</span>
             </div>
@@ -370,32 +370,32 @@
         <!-- AHM Support & Matrix -->
         <section class="container-section">
             <div class="ahm-box">
-                <div class="section-badge">TRANSPARANSI & STANDAR KEPATUHAN ETIKA</div>
+                <div class="section-badge">TRANSPARANSI &amp; STANDAR KEPATUHAN ETIKA</div>
                 <h2 class="section-title">INFORMASI DUKUNGAN AHM (ASTRA HONDA MOTOR)</h2>
                 <p>Informasi seputar partisipasi teknis, kesesuaian suku cadang YUKIDO pada varian motor Honda (Beat, Vario, Sonic, CBR150R/250RR), serta keikutsertaan dalam gelaran track day dan coaching clinic komunitas otomotif Honda.</p>
                 <div class="ahm-disclaimer">
                     <i class="fas fa-info-circle"></i>
-                    <p><strong>KETERANGAN RESMI KEPATUHAN BRAND:</strong> YUKIDO menyediakan suku cadang performa independen yang kompatibel dengan unit motor Honda. Halaman ini memuat dokumentasi kegiatan teknis & trackday komunitas tanpa klaim kemitraan eksklusif non-verifikasi. Semua merek dagang nama varian motor adalah milik prinsipal masing-masing dan dirujuk semata-mata untuk tujuan kecocokan suku cadang teknis (fitment reference).</p>
+                    <p><strong>KETERANGAN RESMI KEPATUHAN BRAND:</strong> YUKIDO menyediakan suku cadang performa independen yang kompatibel dengan unit motor Honda. Halaman ini memuat dokumentasi kegiatan teknis &amp; trackday komunitas tanpa klaim kemitraan eksklusif non-verifikasi. Semua merek dagang nama varian motor adalah milik prinsipal masing-masing dan dirujuk semata-mata untuk tujuan kecocokan suku cadang teknis (fitment reference).</p>
                 </div>
             </div>
 
             <div class="section-header-row" style="margin-top: 40px;">
                 <h2 class="section-title" style="font-size: 24px;">MATRIKS KESSESUAIAN SUKU CADANG (HONDA LINEUP)</h2>
-                <span class="section-sub">100% PLUG & PLAY CAD ACCURATE</span>
+                <span class="section-sub">100% PLUG &amp; PLAY CAD ACCURATE</span>
             </div>
 
             <div class="matrix-grid">
                 <div class="matrix-card">
                     <div class="matrix-icon"><i class="fas fa-motorcycle"></i></div>
                     <span class="matrix-cat">SKUTER MATIC</span>
-                    <h4>Beat / Vario 125 & 160</h4>
+                    <h4>Beat / Vario 125 &amp; 160</h4>
                     <p>Kompatibilitas piringan rem cakram floating 260mm, per kopling CVT racing anti-slip, dan roller presisi berbahan teflon sintetis.</p>
                     <span class="matrix-fit">Ref Fitment: Beat ESP / Vario 160</span>
                 </div>
                 <div class="matrix-card">
                     <div class="matrix-icon"><i class="fas fa-motorcycle"></i></div>
                     <span class="matrix-cat">SPORT UNDERBONE</span>
-                    <h4>Sonic 150R & GTR 150</h4>
+                    <h4>Sonic 150R &amp; GTR 150</h4>
                     <p>Dukungan sistem pengereman cakram depan 300mm bracket CNC, plat kopling kevlar komposit, serta monoshock sub-tank 228mm.</p>
                     <span class="matrix-fit">Ref Fitment: K56 Engine Platform</span>
                 </div>
@@ -420,8 +420,8 @@
         <section class="container-section" style="background: var(--bg-secondary);">
             <div class="section-header-row">
                 <div>
-                    <div class="section-badge">COMMUNITY SHARING & TRACK DAY COLLABORATION</div>
-                    <h2 class="section-title">DOKUMENTASI TRACK DAY & WORKSHOP EDUKASI</h2>
+                    <div class="section-badge">COMMUNITY SHARING &amp; TRACK DAY COLLABORATION</div>
+                    <h2 class="section-title">DOKUMENTASI TRACK DAY &amp; WORKSHOP EDUKASI</h2>
                 </div>
             </div>
             <div class="trackday-grid">
@@ -430,7 +430,7 @@
                     <div class="trackday-content">
                         <span class="badge-red">SENTUL TRACK DAY</span>
                         <h3>Track Day Komunitas CBR di Sirkuit Sentul</h3>
-                        <p>Partisipasi teknis YUKIDO menyediakan unit co-ride gratis piringan rem floating dan shockbreaker balap untuk para pemilik unit CBR150R & CBR250RR selama sesi track day sirkuit.</p>
+                        <p>Partisipasi teknis YUKIDO menyediakan unit co-ride gratis piringan rem floating dan shockbreaker balap untuk para pemilik unit CBR150R &amp; CBR250RR selama sesi track day sirkuit.</p>
                         <div class="trackday-meta">
                             <span>Peserta: 85+ Motor Rider</span>
                             <span class="text-red">Telemetri Terbuka</span>
@@ -441,10 +441,10 @@
                     <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop" alt="Workshop">
                     <div class="trackday-content">
                         <span class="badge-red" style="background:#0066ff">TECHNICAL CLINIC</span>
-                        <h3>Workshop Edukasi Pengereman & Suspensi Presisi</h3>
+                        <h3>Workshop Edukasi Pengereman &amp; Suspensi Presisi</h3>
                         <p>Sesi edukasi bersama mekanik independen dan anggota komunitas motor mengenai cara setting sag suspensi belakang, penggantian minyak rem titik didih tinggi, dan inspeksi keausan piringan cakram.</p>
                         <div class="trackday-meta">
-                            <span>Materi: Damping Sag & Thermal Wear</span>
+                            <span>Materi: Damping Sag &amp; Thermal Wear</span>
                             <span class="text-red">Sertifikat Kehadiran</span>
                         </div>
                     </div>
@@ -459,115 +459,110 @@
                     <p>Tersedia ratusan komponen berstandar lintasan balap untuk motor harian, touring, maupun penggunaan sirkuit akhir pekan.</p>
                 </div>
                 <div class="cta-buttons">
-                    <a href="produk.html" class="btn-primary">LIHAT PRODUK KOMPATIBEL</a>
-                    <a href="index.html" class="btn-secondary">KEMBALI KE BERANDA</a>
+                    <a href="{{ url('/produk') }}" class="btn-primary">LIHAT PRODUK KOMPATIBEL</a>
+                    <a href="{{ url('/') }}" class="btn-secondary">KEMBALI KE BERANDA</a>
                 </div>
             </div>
         </section>
 
         <!-- Footer YUKIDO dengan Layout Tekiro-Style -->
-<footer class="footer-yukido">
-    <div class="footer-container">
-        
-        <!-- KOLOM 1: BRAND & COPYRIGHT -->
-        <div class="footer-col footer-brand">
-            <div class="brand-logo">
-                <span class="logo-text"><span class="red-text">YUKIDO</span>®</span>
-                <span class="logo-sub">ユキドジャパンテクノロジー</span>
-            </div>
-            <p class="brand-desc">
-                YUKIDO Tools adalah merek terpercaya untuk produk perkakas dan alat teknik berkualitas tinggi berstandar Jepang, dirancang untuk memenuhi tingginya tuntutan kerja di industri, bengkel profesional, hingga garasi Anda.
-            </p>
-            <div class="copyright-text">
-                YUKIDO® 2026 – HAK CIPTA DILINDUNGI.
-            </div>
-        </div>
+        <footer class="footer-yukido">
+            <div class="footer-container">
 
-        <!-- KOLOM 2: SITEMAP & SUPPORT -->
-        <div class="footer-col footer-sitemap">
-            <h3>SITEMAP & SUPPORT</h3>
-            <ul>
-                <li><a href="semua-produk.html">E-KATALOG PRODUK</a></li>
-                <li><a href="lokasi.html">LOKASI & BENGKEL</a></li>
-                <li><a href="garansi.html">KLAIM GARANSI</a></li>
-                <li><a href="tim-balap.html">TIM BALAP YUKIDO</a></li>
-            </ul>
-        </div>
+                <!-- KOLOM 1: BRAND & COPYRIGHT -->
+                <div class="footer-col footer-brand">
+                    <div class="brand-logo">
+                        <span class="logo-text"><span class="red-text">YUKIDO</span>®</span>
+                        <span class="logo-sub">ユキドジャパンテクノロジー</span>
+                    </div>
+                    <p class="brand-desc">
+                        YUKIDO Tools adalah merek terpercaya untuk produk perkakas dan alat teknik berkualitas tinggi berstandar Jepang, dirancang untuk memenuhi tingginya tuntutan kerja di industri, bengkel profesional, hingga garasi Anda.
+                    </p>
+                    <div class="copyright-text">
+                        YUKIDO® 2026 – HAK CIPTA DILINDUNGI.
+                    </div>
+                </div>
 
-       <!-- KOLOM 3: OFFICIAL STORE & FOLLOW US -->
-        <div class="footer-col footer-social-store">
-            <!-- Official Store -->
-            <div class="store-section">
-                <h3>OFFICIAL STORE</h3>
-                <div class="store-badges">
-                    <!-- Ganti tanda # dengan link toko Anda -->
-                    <a href="#" target="_blank" class="store-badge tokped-btn">
-                        <img src="images/tokopedia.png" alt="Tokopedia" class="icon-tokped-asli"> Tokopedia
-                    </a>
-                    <a href="https://www.tiktok.com/@pt.yukido.power.teknik?_r=1&_t=ZS-9BI6FlRFsXa" target="_blank" class="store-badge tiktok-btn">
-                        <i class="fab fa-tiktok"></i> TikTok Shop
-                    </a>
-                    <a href="https://id.shp.ee/5iRfotBL" target="_blank" class="store-badge shopee-btn">
-                        <i class="fas fa-shopping-bag"></i> Shopee
-                    </a>
-                    <a href="#" target="_blank" class="store-badge lazada-btn">
-                        <i class="fas fa-heart"></i> Lazada
-                    </a>
+                <!-- KOLOM 2: SITEMAP & SUPPORT -->
+                <div class="footer-col footer-sitemap">
+                    <h3>SITEMAP &amp; SUPPORT</h3>
+                    <ul>
+                        <li><a href="{{ url('/produk') }}">E-KATALOG PRODUK</a></li>
+                        <li><a href="{{ url('/lokasi') }}">LOKASI &amp; BENGKEL</a></li>
+                        <li><a href="{{ url('/garansi') }}">KLAIM GARANSI</a></li>
+                        <li><a href="{{ url('/tim-balap') }}">TIM BALAP YUKIDO</a></li>
+                    </ul>
+                </div>
+
+                <!-- KOLOM 3: OFFICIAL STORE & FOLLOW US -->
+                <div class="footer-col footer-social-store">
+                    <!-- Official Store -->
+                    <div class="store-section">
+                        <h3>OFFICIAL STORE</h3>
+                        <div class="store-badges">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="store-badge tokped-btn">
+                                <img src="{{ asset('images/tokopedia.png') }}" alt="Tokopedia" class="icon-tokped-asli"> Tokopedia
+                            </a>
+                            <a href="https://www.tiktok.com/@pt.yukido.power.teknik?_r=1&_t=ZS-9BI6FlRFsXa" target="_blank" rel="noopener noreferrer" class="store-badge tiktok-btn">
+                                <i class="fab fa-tiktok"></i> TikTok Shop
+                            </a>
+                            <a href="https://id.shp.ee/5iRfotBL" target="_blank" rel="noopener noreferrer" class="store-badge shopee-btn">
+                                <i class="fas fa-shopping-bag"></i> Shopee
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="store-badge lazada-btn">
+                                <i class="fas fa-heart"></i> Lazada
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Follow Us -->
+                    <div class="follow-section">
+                        <h3>FOLLOW US</h3>
+                        <div class="social-circles">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/yukido_official?mdxt=OHEwZW41MzNrcWth" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@pt.yukido.power.teknik?_r=1&_t=ZS-9BI6FlRFsXa" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://youtube.com/@ptyukidopowerteknik?si=bgxC51Sionfmf3rR" target="_blank" rel="noopener noreferrer" class="social-btn youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <!-- Follow Us -->
-            <div class="follow-section">
-                <h3>FOLLOW US</h3>
-                <div class="social-circles">
-                    <!-- Ganti tanda # dengan link sosmed Anda -->
-                    <a href="#" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/yukido_official?mdxt=OHEwZW41MzNrcWth" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@pt.yukido.power.teknik?_r=1&_t=ZS-9BI6FlRFsXa" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://youtube.com/@ptyukidopowerteknik?si=bgxC51Sionfmf3rR" target="_blank" class="social-btn youtube"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
+        </footer>
 
         <!-- Floating Button -->
-        <button class="floating-btn">
+        <button class="floating-btn" id="chatbotToggle" type="button">
             <i class="fas fa-robot"></i> TANYA AI
         </button>
     </main>
 
     <!-- === AI CHATBOT WIDGET === -->
-<div class="chatbot-container" id="chatbotContainer">
-    <div class="chatbot-header">
-        <div class="chatbot-title">
-            <i class="fas fa-robot"></i>
-            <div>
-                <strong>YUKIDO AI Assistant</strong>
-                <span class="chatbot-status">Online</span>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <strong>YUKIDO AI Assistant</strong>
+                    <span class="chatbot-status">Online</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Tutup Chatbot"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                Halo! 👋 Saya asisten virtual YUKIDO. Ada yang bisa saya bantu? <br><br>
+                <i>Coba ketik: "garansi", "ongkir", "lokasi", atau "cara bayar"</i>
             </div>
         </div>
-        <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
-    </div>
-    
-    <div class="chatbot-messages" id="chatbotMessages">
-        <div class="message bot-message">
-            Halo! 👋 Saya asisten virtual YUKIDO. Ada yang bisa saya bantu? <br><br>
-            <i>Coba ketik: "garansi", "ongkir", "lokasi", atau "cara bayar"</i>
+
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Ketik pertanyaan Anda...">
+            <button id="chatbotSend" type="button" aria-label="Kirim Pesan"><i class="fas fa-paper-plane"></i></button>
         </div>
     </div>
-    
-    <div class="chatbot-input-area">
-        <input type="text" id="chatbotInput" placeholder="Ketik pertanyaan Anda...">
-        <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
-    </div>
-</div>
 
-    <!-- Tombol Floating (Pastikan ini ada di bagian bawah sebelum </main> atau </body>
-    <button class="floating-btn" id="chatbotToggle">
-        <i class="fas fa-robot"></i> TANYA AI
-    </button>
-    <!-- === AKHIR AI CHATBOT WIDGET === -->
-    <script src="js/layout.js"></script>
-    <script src="js/script.js"></script>
-    
+    <script src="{{ asset('js/layout.js') }}"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
+
 </body>
 </html>

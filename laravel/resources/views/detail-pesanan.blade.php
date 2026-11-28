@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Pesanan - YUKIDO Motorsport</title>
-    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=14">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="index.html" class="logo">
-                <img src="images/logo-yukido.png" alt="YUKIDO Logo" class="logo-img">
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO Logo" class="logo-img">
                 <span class="logo-text">YUKIDO</span>
                 <span class="logo-sub">ユキドジャパンテクノロジ</span>
             </a>
         </div>
         <div class="nav-right">
-            <a href="login.html" class="od-nav-link">
-                <i class="fas fa-user-circle"></i> Akun & Pesanan
+            <a href="{{ url('/login') }}" class="od-nav-link">
+                <i class="fas fa-user-circle"></i> Akun &amp; Pesanan
             </a>
         </div>
     </nav>
@@ -37,6 +37,6 @@
         </div>
     </main>
 
-  <script src="js/detail-pesanan-api.js?v=6"></script>
+  <script src="{{ asset('js/detail-pesanan-api.js') }}?v=6"></script>
 </body>
 </html>

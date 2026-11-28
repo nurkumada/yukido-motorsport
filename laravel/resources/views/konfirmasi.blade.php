@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pembayaran & Konfirmasi - PT. Yukido Power Teknik</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    
-       <!-- Top Navigation Bar -->
+
+    <!-- Top Navigation Bar -->
     <nav class="top-nav">
         <div class="nav-left">
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">
                 <i class="fas fa-bars"></i>
             </button>
-            <a href="index.html" class="logo">
-                <img src="images/logo-yukido.png" alt="YUKIDO Logo" class="logo-img">
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-yukido.png') }}" alt="YUKIDO Logo" class="logo-img">
                 <span class="logo-icon"></span>
                 <span class="logo-text">YUKIDO</span>
                 <span class="logo-sub">ユキドジャパンテクノロジ</span>
@@ -32,13 +32,13 @@
 
         <div class="nav-right">
             <div class="nav-icons">
-                <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang Belanja">
+                <a href="{{ url('/keranjang') }}" class="icon-btn cart-btn" aria-label="Keranjang Belanja">
                     <i class="fas fa-shopping-cart"></i>
                 </a>
                 <button class="btn-cs" type="button">
                     <i class="fas fa-headset"></i> BANTUAN CS
                 </button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none; color: inherit;" aria-label="Masuk atau Akun">
+                <a href="{{ url('/login') }}" class="icon-btn" style="text-decoration: none; color: inherit;" aria-label="Masuk atau Akun">
                     <i class="fas fa-user"></i>
                 </a>
             </div>
@@ -99,7 +99,7 @@
 
                 <!-- Rincian Pesanan & Pengiriman -->
                 <div class="pg-guide-box" style="margin-bottom: 16px;">
-                    <h4><i class="fas fa-box-open"></i> Rincian Pesanan & Pengiriman</h4>
+                    <h4><i class="fas fa-box-open"></i> Rincian Pesanan &amp; Pengiriman</h4>
                     <div id="pgOrderItems" style="font-size: 13px; margin-top: 8px;"></div>
                     <div id="pgShippingInfo" style="font-size: 12px; color: #aaa; margin-top: 10px; padding-top: 8px; border-top: 1px solid #2a2a2a;"></div>
                 </div>
@@ -117,14 +117,14 @@
                     <button type="button" class="pg-btn-simulate" id="btnSimulatePaid">
                         <i class="fas fa-check-circle"></i> Simulasi Sudah Bayar (Konfirmasi Lunas)
                     </button>
-                    <a href="index.html" class="pg-btn-home">Kembali ke Beranda</a>
+                    <a href="{{ url('/') }}" class="pg-btn-home">Kembali ke Beranda</a>
                 </div>
             </div>
         </div>
     </main>
 
-    <script src="js/layout.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/konfirmasi-api.js"></script>
+    <script src="{{ asset('js/layout.js') }}"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
+    <script src="{{ asset('js/konfirmasi-api.js') }}"></script>
 </body>
 </html>
